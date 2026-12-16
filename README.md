@@ -1,5 +1,9 @@
 # Build Your Own Trading Bot — the open, curated roadmap
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Links: hand-checked](https://img.shields.io/badge/links-hand--checked-brightgreen.svg)](#link-health)
+[![Docs CI](https://github.com/virtualtradrs/build-your-own-trading-bot/actions/workflows/docs.yml/badge.svg)](https://github.com/virtualtradrs/build-your-own-trading-bot/actions/workflows/docs.yml)
+
 A curated learning path for building an algorithmic trading bot from zero to paper trading:
 eight stages, each with a short explanation of what you are learning and the free resources we
 would actually point someone at — mostly official documentation and primary sources, rather than
@@ -14,7 +18,7 @@ If you want one concrete exercise before stage 1, try
 [docs/YOUR-FIRST-BACKTEST.md](docs/YOUR-FIRST-BACKTEST.md).
 
 Every external link below was loaded and confirmed working before it was added (last full check:
-2026-10-15), and links are re-checked rather than left to rot. If you find a dead one, a PR that
+2026-12-16), and links are re-checked rather than left to rot. If you find a dead one, a PR that
 fixes it is the most useful contribution there is — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## The roadmap at a glance
@@ -86,7 +90,7 @@ store it so a result you get today can be reproduced next month.
 - <https://docs.kraken.com/api/> — Kraken REST API reference.
 - <https://docs.kraken.com/api/docs/rest-api/get-ohlc-data> — Kraken OHLC candles endpoint, step by step.
 - <https://docs.cdp.coinbase.com/exchange/docs/welcome> — Coinbase Exchange API docs.
-- <https://binance-docs.github.io/apidocs/spot/en/> — Binance Spot API (REST + WebSocket).
+- <https://github.com/binance/binance-spot-api-docs> — Binance Spot API (REST + WebSocket), the official docs source.
 - <https://www.okx.com/docs-v5/en/> — OKX v5 API; a good second example of a REST/WS design.
 - <https://www.bitstamp.net/api/> — Bitstamp public and private endpoints.
 - <https://docs.bitfinex.com/docs> — Bitfinex API docs.
@@ -198,7 +202,7 @@ the gap between "it worked in the backtest" and "it works now".
 - <https://docs.alpaca.markets/docs/orders-at-alpaca> — order lifecycle: what states an order passes through.
 - <https://github.com/alpacahq/alpaca-py> — the official Python SDK.
 - <https://docs.cdp.coinbase.com/exchange/docs/sandbox> — Coinbase Exchange sandbox environment.
-- <https://binance-docs.github.io/apidocs/spot/en/> — the same Binance Spot docs include testnet setup
+- <https://github.com/binance/binance-spot-api-docs> — the same Binance Spot docs include testnet setup
   (section "Testnet"), for crypto order types in a fake-money environment.
 - <https://github.com/freqtrade/freqtrade> — a mature open-source bot; read its repo as a worked example
   of exchange integration, config and dry-run mode.
@@ -253,6 +257,43 @@ Both strategies lost money — the honest reading is that the crossover rule los
 holding, over one window, on one symbol. Nothing there is a recommendation, and a single favourable
 comparison proves far less than it looks like.
 
+## Link health
+
+Every external link in this repository was re-checked on **2026-12-16** with `curl`, following
+redirects and sending a browser user-agent. One link was dead and was replaced: the old
+`binance-docs.github.io` Spot API page now returns `404`, so both Binance entries point at the
+project's own documentation repository, which resolves. There are no affiliate, referral or
+tracking links and no link shorteners.
+
+Re-check everything at any time:
+
+```bash
+grep -ohE 'https://[^)"< ]+' README.md docs/*.md | sort -u |
+  xargs -P 12 -I{} sh -c 'c=$(curl -sIL -o /dev/null -w "%{http_code}" --max-time 25 \
+  -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36" \
+  "{}"); echo "$c {}"' | sort
+```
+
+Some hosts answer automated checks with a bot challenge (`403`/`429`/`503`) instead of a `200`; that
+is the host refusing the check, not a dead link, so open the URL in a browser before reporting it
+broken. `www.gnu.org` publishes only an IPv6 address, so a machine without IPv6 cannot reach it.
+
+## Troubleshooting
+
+**A link in a stage returns `403`, `429` or `503` instead of loading.** These are bot-protection and
+rate-limit responses from the host, not dead links. Open the URL in a browser; if the page loads, the
+link is fine and the check is what failed.
+
+**The exchange API examples do not work from your country or return `451`.** Several exchanges block
+access from some jurisdictions, and the docs pages themselves may be blocked with them. Use the
+exchange's own status page to check, and work the same exercise on a venue that is available to you —
+the REST/WebSocket patterns transfer.
+
+**You cannot tell whether your backtest is honest.** That is the failure this roadmap cares about
+most. Re-read [Stage 5](#stage-5--backtesting-with-honest-costs) and
+[docs/YOUR-FIRST-BACKTEST.md](docs/YOUR-FIRST-BACKTEST.md); if your result has no costs, no slippage
+and no out-of-sample period, it is not a result yet.
+
 ## Contributing
 
 Additions are welcome and should keep the shape of this repository: one stage, one purpose.
@@ -272,3 +313,7 @@ more than you put in. Nothing here is audited, guaranteed to be current, or suit
 circumstances. If you build something from this roadmap, test it with money you can afford to lose,
 in paper trading first, and only then consider anything else. You are responsible for your own
 results and for complying with the rules that apply where you live.
+
+---
+
+*If this roadmap saved you some time, a star helps other people find it — that is all we ask.*
